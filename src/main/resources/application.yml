@@ -1,0 +1,13 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: orderdesk
+  datasource:
+    url: jdbc:postgresql://localhost:5440/orderdesk
+    username: orderdesk
+    password: orderdesk
+  jpa:
+    hibernate:
+      ddl-auto: validate

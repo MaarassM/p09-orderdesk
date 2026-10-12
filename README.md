@@ -3,6 +3,22 @@
 A small shop app that takes orders and never sells stock it does not have.
 Spring Boot 4.1 · Java 25 · Thymeleaf · PostgreSQL.
 
+## Run locally
+
+Needs Java 25, Maven and Docker.
+
+```bash
+docker compose up -d
+mvn spring-boot:run
+```
+
+The app runs on http://localhost:8081 and the database on port 5440.
+
+## Technology choices
+
+- Hosting: Render (application) + Neon (PostgreSQL), both free and without a payment card.
+- AI provider: Google Gemini API, free tier (key from Google AI Studio).
+
 ## Prototype
 
 - Figma: https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh (pages: `01 Wireframes`, `02 Components`, `03 Screens`)
