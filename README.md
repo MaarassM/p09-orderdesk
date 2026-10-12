@@ -1,0 +1,54 @@
+# P09 — Order and inventory management
+
+A small shop app that takes orders and never sells stock it does not have.
+Spring Boot 4.1 · Java 25 · Thymeleaf · PostgreSQL.
+
+## Prototype
+
+- Figma: https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh (pages: `01 Wireframes`, `02 Components`, `03 Screens`)
+- PDF export: [docs/prototype.pdf](docs/prototype.pdf)
+- Design rationale and contrast check: [docs/design-rationale.md](docs/design-rationale.md)
+- Clickable flow (Figma presentation mode, start point "Create order (clerk)"):
+  orders list → New order → Save → validation errors → corrected → Save → order detail with flash → back to list
+
+### Screens → Thymeleaf templates
+
+Routes are the planned ones; update this table when the controllers exist.
+
+| Figma frame | Template | Route | Roles |
+|---|---|---|---|
+| [`login`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=21-789) | `templates/login.html` | `GET /login` | all |
+| [`orders/list`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=10-2) | `templates/orders/list.html` | `GET /orders?status=&page=&sort=` | CUSTOMER (own), CLERK, ADMIN |
+| [`orders/list — empty`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=21-688) | `templates/orders/list.html` (`th:if="${page.empty}"`) | `GET /orders` | as above |
+| [`orders/form`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=20-300) | `templates/orders/form.html` | `GET /orders/new`, `GET /orders/{id}/edit` | CUSTOMER, CLERK, ADMIN |
+| [`orders/form — errors`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=20-463) | `templates/orders/form.html` (re-rendered with `BindingResult`) | `POST /orders` | as above |
+| [`orders/form — corrected`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=20-635) | `templates/orders/form.html` | — (state, not a route) | as above |
+| [`orders/detail`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=21-562) | `templates/orders/detail.html` | `GET /orders/{id}`, `POST /orders/{id}/status` → redirect + flash | CUSTOMER (own), CLERK, ADMIN |
+| [`products/list`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=22-708) | `templates/products/list.html` | `GET /products` | ADMIN |
+| [`products/form`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=22-1071) | `templates/products/form.html` | `GET /products/new`, `GET /products/{id}/edit`, `POST /products` | ADMIN |
+| [`messages/inbox`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=23-1098) | `templates/messages/inbox.html` | `GET /messages?selected={id}`, `POST /messages/{id}/approve`, `POST /messages/{id}/reject` | CLERK, ADMIN |
+| [`orders/list — mobile`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=24-1269) | `templates/orders/list.html` (cards below 768 px) | `GET /orders` | as desktop |
+| [`orders/form — mobile`](https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh?node-id=24-1396) | `templates/orders/form.html` (one card per line below 768 px) | `GET /orders/new` | as desktop |
+
+### Components → fragments and CSS
+
+| Figma component | Implementation |
+|---|---|
+| Variables (`color/*`, `space/*`, `radius/*`) | `static/css/tokens.css` — CSS custom properties with the same names, e.g. `var(--color-bg-primary)` |
+| Top nav, Top nav (mobile), Language switch | `templates/fragments/layout.html :: nav` (`?lang=hr` / `?lang=en`) |
+| Button (Primary / Secondary / Danger) | `.btn .btn-primary` / `.btn-secondary` / `.btn-danger` |
+| Text input, Select | `templates/fragments/form.html :: input(field, label)` / `:: select(field, label, options)` with `th:errors` |
+| Status chip | `templates/fragments/chip.html :: chip(status)` → `.chip .chip-{status}` |
+| Flash message | `templates/fragments/flash.html :: flash` (reads `success` / `error` flash attributes) |
+| Table row / Orders, Table row / Products | `<tr>` markup in the list templates |
+| Order card (mobile) | Markup in `orders/list.html`, shown below 768 px |
+| Pagination | `templates/fragments/pagination.html :: pagination(page)` |
+| Message item | Markup in `messages/inbox.html` |
+
+### Deviations from the prototype
+
+None yet. Add one row per difference while implementing, with the reason, for example:
+
+| Screen | Prototype | Implementation | Reason |
+|---|---|---|---|
+| | | | |
