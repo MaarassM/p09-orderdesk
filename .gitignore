@@ -22,3 +22,6 @@ application-local.properties
 
 # Logs
 *.log
+
+# Tool output
+.playwright-mcp/

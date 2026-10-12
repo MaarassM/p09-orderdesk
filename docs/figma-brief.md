@@ -21,7 +21,7 @@ Name every frame after its future template, e.g. `orders/list`, so the mapping t
 | CLERK | See all orders, move orders through legal states, handle customer messages (AI inbox) |
 | ADMIN | Everything a clerk can, plus manage products, stock and users |
 
-## Order statuses (draft — confirm when the domain model is done)
+## Order statuses (confirmed in `docs/domain-model.md`)
 
 `PENDING` → `CONFIRMED` → `SHIPPED` → `DELIVERED`; `CANCELLED` from `PENDING` or `CONFIRMED`.
 The detail screen shows only the buttons for legal next states.

@@ -14,7 +14,6 @@
 - 8 greyscale wireframes on page `01 Wireframes` (products list and form were added after the hi-fi screens, to cover all main screens).
 - 13 hi-fi screens on page `03 Screens`: `orders/list`, `orders/list — empty`, `orders/form`, `orders/form — errors`, `orders/form — corrected`, `orders/detail`, `login`, `products/list`, `products/form`, `messages/inbox`, `orders/list — mobile`, `orders/form — mobile`.
 - Clickable prototype: 42 links, 3 flow starting points (Create order, Login, Mobile orders).
-
 - `docs/design-rationale.md` (layout reasons, rejected options, WCAG contrast table) and the mapping tables in `README.md`.
 - Contrast fixes found by the check: input border `#CBD5E1` → `#64748B`; muted text on tinted backgrounds and in the language switch → secondary grey.
 
@@ -24,9 +23,23 @@
 - Only ADMIN sees Products; the inbox user is a CLERK.
 - Approved AI replies are sent by a scheduled "outbox" job (ties the AI screen to LO7 jobs).
 
-**What I checked / changed**
-- _TODO: fill in what you reviewed, changed or rejected (e.g. colours, labels, statuses)._
-
 **Known issues found during generation**
 - Swapping the Button icon reset the icon colour; it was fixed by re-colouring the icon after the swap.
 - The Flash message text property showed the success text on the Error variant; the default was changed to a neutral text.
+
+**What I checked / changed**
+- _TODO: fill in what you reviewed, changed or rejected (e.g. colours, labels, statuses)._
+
+## 2026-10-12 — Domain model and ADR 0001 (Claude Code)
+
+**What AI generated:** `docs/domain-model.md` (tables, relations, order status, stock rules, scheduled-job
+proposal), the two diagrams in `docs/domain_model_scheme/`, and `docs/adr/0001-persistence-model.md`.
+
+**What I changed:** the first draft was too detailed (9 tables, long technical text). I asked for a simpler
+version: 7 tables (customers merged into User, the AI reply merged into Customer message) and plain language.
+
+**Why this needs my own review:** the assignment says modelling and concurrency reasoning are examined at the
+defence. I must be able to explain every decision in these two files without notes.
+
+**What I checked / changed**
+- _TODO: which decisions you kept, changed or rejected, and the answers to the open questions at the end of `docs/domain-model.md`._
