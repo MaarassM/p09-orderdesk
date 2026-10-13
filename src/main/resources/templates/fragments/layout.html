@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · ' + #{app.name}">OrderDesk</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+<nav th:fragment="nav(active)" class="nav">
+    <a th:href="@{/orders}" class="logo" th:text="#{app.name}">OrderDesk</a>
+    <a th:href="@{/orders}" th:classappend="${active == 'orders'} ? 'active'" th:text="#{nav.orders}">Orders</a>
+    <a th:href="@{/products}" th:classappend="${active == 'products'} ? 'active'" th:text="#{nav.products}">Products</a>
+    <a th:href="@{/messages}" th:classappend="${active == 'messages'} ? 'active'" th:text="#{nav.messages}">Messages</a>
+</nav>
+
+<span th:fragment="chip(status)" class="chip" th:classappend="'chip-' + ${#strings.toLowerCase(status)}"
+      th:text="#{'status.' + ${status}}">Pending</span>
+</body>
+</html>

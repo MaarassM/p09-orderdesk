@@ -25,3 +25,6 @@ application-local.properties
 
 # Tool output
 .playwright-mcp/
+
+# Local tool settings
+.claude/

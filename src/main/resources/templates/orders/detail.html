@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{order.title(${order.id})})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('orders')}"></nav>
+
+<main class="content">
+    <div class="page-header">
+        <h1>
+            <span th:text="#{order.title(${order.id})}">Order #1</span>
+            <span th:replace="~{fragments/layout :: chip(${order.status})}"></span>
+        </h1>
+    </div>
+
+    <div class="columns">
+        <section class="card grow">
+            <h2 th:text="#{order.lines}">Order lines</h2>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th th:text="#{order.product}">Product</th>
+                    <th class="right" th:text="#{order.quantity}">Quantity</th>
+                    <th class="right" th:text="#{order.price}">Unit price</th>
+                    <th class="right" th:text="#{order.lineTotal}">Line total</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="line : ${order.lines}">
+                    <td th:text="${line.product.name}">Wireless mouse</td>
+                    <td class="right" th:text="${line.quantity}">2</td>
+                    <td class="right" th:text="${#numbers.formatDecimal(line.price, 1, 'DEFAULT', 2, 'DEFAULT')} + ' €'">24.90 €</td>
+                    <td class="right" th:text="${#numbers.formatDecimal(line.lineTotal(), 1, 'DEFAULT', 2, 'DEFAULT')} + ' €'">49.80 €</td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="total">
+                <span th:text="#{order.grandTotal}">Grand total</span>
+                <strong th:text="${#numbers.formatDecimal(order.total, 1, 'DEFAULT', 2, 'DEFAULT')} + ' €'">88.80 €</strong>
+            </p>
+        </section>
+
+        <aside class="side">
+            <section class="card">
+                <h2 th:text="#{order.customer}">Customer</h2>
+                <p th:text="${order.customer.fullName}">Marko Horvat</p>
+                <p class="muted" th:text="${order.customer.email}">marko@example.com</p>
+                <h3 th:text="#{order.shippingAddress}">Shipping address</h3>
+                <p th:text="${order.shippingAddress}">Ilica 10, 10000 Zagreb</p>
+            </section>
+
+            <section class="card">
+                <h2 th:text="#{order.history}">Status history</h2>
+                <ul class="history">
+                    <li th:each="change : ${order.history}">
+                        <strong th:text="${change.fromStatus == null} ? #{order.history.created} : #{'status.' + ${change.toStatus}}">Confirmed</strong>
+                        <div class="muted">
+                            <span th:text="${#temporals.format(change.changedAt, 'd MMM yyyy, HH:mm')}">12 Oct 2026, 10:00</span> ·
+                            <span th:text="${change.changedBy != null} ? ${change.changedBy.fullName} : #{order.history.system}">Ana Kovač</span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+
+    <a th:href="@{/orders}" class="btn" th:text="#{order.back}">Back to orders</a>
+</main>
+</body>
+</html>
