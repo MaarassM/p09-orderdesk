@@ -62,6 +62,21 @@ public class Order {
         history.add(new StatusChange(this, null, OrderStatus.PENDING, createdBy));
     }
 
+    // Only pending orders can be edited or deleted
+    public boolean isEditable() {
+        return status == OrderStatus.PENDING;
+    }
+
+    public void changeDetails(User customer, String shippingAddress) {
+        this.customer = customer;
+        this.shippingAddress = shippingAddress;
+    }
+
+    public void clearLines() {
+        lines.clear();
+        total = BigDecimal.ZERO;
+    }
+
     public void addLine(Product product, int quantity) {
         lines.add(new OrderLine(this, product, quantity));
         total = total.add(lines.getLast().lineTotal());

@@ -5,6 +5,8 @@
 <nav th:replace="~{fragments/layout :: nav('orders')}"></nav>
 
 <main class="content">
+    <p th:replace="~{fragments/layout :: flash(null)}"></p>
+
     <div class="page-header">
         <h1 th:text="#{orders.title}">Orders</h1>
         <a th:href="@{/orders/new}" class="btn btn-primary" th:text="#{orders.new}">New order</a>

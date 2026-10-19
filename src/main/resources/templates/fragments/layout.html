@@ -24,6 +24,9 @@
     </form>
 </nav>
 
+<!-- Message shown once after a redirect, e.g. "Order #5 created" -->
+<p th:fragment="flash(id)" th:if="${success}" class="alert alert-success" th:text="#{${success}(${id})}">Order created</p>
+
 <span th:fragment="chip(status)" class="chip" th:classappend="'chip-' + ${#strings.toLowerCase(status)}"
       th:text="#{'status.' + ${status}}">Pending</span>
 </body>

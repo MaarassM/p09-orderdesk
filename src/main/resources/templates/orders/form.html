@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${orderId == null} ? #{order.new} : #{order.edit})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('orders')}"></nav>
+
+<main class="content">
+    <h1 th:text="${orderId == null} ? #{order.new} : #{order.edit}">New order</h1>
+
+    <form th:action="${orderId == null} ? @{/orders} : @{/orders/{id}(id=${orderId})}" th:object="${form}"
+          method="post" class="form">
+        <input type="hidden" th:field="*{requestId}">
+
+        <p th:if="${#fields.hasErrors('*')}" class="alert alert-error" th:text="#{form.hasErrors}">Please fix the highlighted fields.</p>
+        <p th:each="error : ${#fields.globalErrors()}" class="error" th:text="${error}">Add at least one product.</p>
+
+        <section class="card">
+            <h2 th:text="#{order.customerAndShipping}">Customer &amp; shipping</h2>
+            <div class="row">
+                <label class="field grow">
+                    <span th:text="#{order.customer}">Customer</span>
+                    <select th:field="*{customerId}" class="input" th:errorclass="input-error">
+                        <option value="" th:text="#{order.selectCustomer}">Select a customer</option>
+                        <option th:each="customer : ${customers}" th:value="${customer.id}"
+                                th:text="${customer.fullName}">Marko Horvat</option>
+                    </select>
+                    <span class="error" th:errors="*{customerId}">Customer is required</span>
+                </label>
+                <label class="field grow">
+                    <span th:text="#{order.shippingAddress}">Shipping address</span>
+                    <input type="text" th:field="*{shippingAddress}" class="input" th:errorclass="input-error">
+                    <span class="error" th:errors="*{shippingAddress}">Shipping address is required</span>
+                </label>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 th:text="#{order.lines}">Order lines</h2>
+            <div class="row" th:each="line, row : *{lines}">
+                <label class="field grow">
+                    <span th:if="${row.first}" th:text="#{order.product}">Product</span>
+                    <select th:field="*{lines[__${row.index}__].productId}" class="input">
+                        <option value="" th:text="#{order.selectProduct}">Select a product</option>
+                        <option th:each="product : ${products}" th:value="${product.id}"
+                                th:text="${product.name} + ' · ' + ${#numbers.formatDecimal(product.price, 1, 'DEFAULT', 2, 'DEFAULT')} + ' €'">
+                            Wireless mouse · 24.90 €</option>
+                    </select>
+                </label>
+                <label class="field quantity">
+                    <span th:if="${row.first}" th:text="#{order.quantity}">Quantity</span>
+                    <input type="number" th:field="*{lines[__${row.index}__].quantity}" class="input"
+                           th:errorclass="input-error">
+                    <span class="error" th:errors="*{lines[__${row.index}__].quantity}">Only 2 in stock</span>
+                </label>
+            </div>
+        </section>
+
+        <div class="actions">
+            <a th:href="${orderId == null} ? @{/orders} : @{/orders/{id}(id=${orderId})}" class="btn"
+               th:text="#{form.cancel}">Cancel</a>
+            <button type="submit" class="btn btn-primary" th:text="#{order.save}">Save order</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

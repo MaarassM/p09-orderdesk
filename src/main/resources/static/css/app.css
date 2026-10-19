@@ -59,6 +59,14 @@ a { color: var(--color-text-link); text-decoration: none; }
     font: inherit; font-weight: 400; padding: var(--space-2) var(--space-3);
     border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-surface);
 }
+.input-error { border: 2px solid #DC2626; }
+.error { color: var(--color-text-error); font-size: 12px; font-weight: 400; }
+.form { display: flex; flex-direction: column; gap: var(--space-6); }
+.row { display: flex; gap: var(--space-4); align-items: flex-start; margin-bottom: var(--space-3); }
+.quantity { width: 140px; }
+.actions { display: flex; gap: var(--space-3); justify-content: flex-end; align-items: center; }
+.actions form { margin: 0; }
+
 .alert { padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); border: 1px solid; }
 .alert-error { background: #FEF2F2; border-color: #DC2626; color: var(--color-text-error); }
 .alert-success { background: #F0FDF4; border-color: #16A34A; color: #166534; }
