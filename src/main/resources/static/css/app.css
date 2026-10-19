@@ -107,6 +107,10 @@ a { color: var(--color-text-link); text-decoration: none; }
 .chip-shipped { background: #EDE9FE; color: #5B21B6; }
 .chip-delivered { background: #DCFCE7; color: #166534; }
 .chip-cancelled { background: #E2E8F0; color: #334155; }
+.chip-in_stock { background: #DCFCE7; color: #166534; }
+.chip-low_stock { background: #FEF3C7; color: #92400E; }
+.chip-out_of_stock { background: #FEE2E2; color: #991B1B; }
+.narrow { max-width: 800px; }
 
 @media (max-width: 768px) {
     .nav { padding: 0 var(--space-4); overflow-x: auto; }

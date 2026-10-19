@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{products.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('products')}"></nav>
+
+<main class="content">
+    <p th:replace="~{fragments/layout :: flash(null)}"></p>
+
+    <div class="page-header">
+        <h1 th:text="#{products.title}">Products</h1>
+        <a th:href="@{/products/new}" class="btn btn-primary" th:text="#{products.new}">New product</a>
+    </div>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th th:text="#{product.name}">Product</th>
+            <th th:text="#{product.sku}">SKU</th>
+            <th class="right" th:text="#{product.price}">Price</th>
+            <th class="right" th:text="#{product.onShelf}">On shelf</th>
+            <th class="right" th:text="#{product.reserved}">Reserved</th>
+            <th class="right" th:text="#{product.available}">Free to sell</th>
+            <th th:text="#{product.stock}">Stock</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="stock : ${stockItems}">
+            <td><a th:href="@{/products/{id}/edit(id=${stock.product.id})}" th:text="${stock.product.name}">Wireless mouse</a></td>
+            <td th:text="${stock.product.sku}">ACC-1042</td>
+            <td class="right" th:text="${#numbers.formatDecimal(stock.product.price, 1, 'DEFAULT', 2, 'DEFAULT')} + ' €'">24.90 €</td>
+            <td class="right" th:text="${stock.onShelf}">18</td>
+            <td class="right" th:text="${stock.reserved}">2</td>
+            <td class="right"><strong th:text="${stock.available()}">16</strong></td>
+            <td><span class="chip" th:classappend="'chip-' + ${#strings.toLowerCase(stock.level())}"
+                      th:text="#{'stock.' + ${stock.level()}}">In stock</span></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

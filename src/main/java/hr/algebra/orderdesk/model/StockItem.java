@@ -33,6 +33,14 @@ public class StockItem {
         return onShelf - reserved;
     }
 
+    // Used for the stock chip on the products list
+    public String level() {
+        if (available() == 0) {
+            return "OUT_OF_STOCK";
+        }
+        return available() < 5 ? "LOW_STOCK" : "IN_STOCK";
+    }
+
     public Long getId() {
         return id;
     }

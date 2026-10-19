@@ -73,8 +73,8 @@ Routes are the planned ones; update this table when the controllers exist.
 
 ### Deviations from the prototype
 
-None yet. Add one row per difference while implementing, with the reason, for example:
-
 | Screen | Prototype | Implementation | Reason |
 |---|---|---|---|
-| | | | |
+| `products/form` | *Delete product* button | No delete | Products that appear in old orders cannot be removed from the database; the order history must stay correct. |
+| `orders/form` | *Add line* button adds rows | Always 5 product rows, empty rows are ignored | Works without JavaScript. |
+| `orders/detail` | Customer can cancel own pending order | Customer deletes own pending order instead | Same result (stock is freed), one rule less. |
