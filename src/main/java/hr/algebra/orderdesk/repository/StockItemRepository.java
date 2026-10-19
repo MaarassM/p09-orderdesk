@@ -19,4 +19,10 @@ public interface StockItemRepository extends JpaRepository<StockItem, Long> {
     @Modifying
     @Query("update StockItem s set s.reserved = s.reserved - :quantity where s.product.id = :productId")
     void release(Long productId, int quantity);
+
+    // Shipped goods leave the shelf: both numbers go down
+    @Modifying
+    @Query("update StockItem s set s.onShelf = s.onShelf - :quantity, s.reserved = s.reserved - :quantity "
+            + "where s.product.id = :productId")
+    void ship(Long productId, int quantity);
 }

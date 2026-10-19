@@ -1,5 +1,8 @@
 package hr.algebra.orderdesk.model;
 
+import java.util.Arrays;
+import java.util.List;
+
 public enum OrderStatus {
     PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED;
 
@@ -11,5 +14,10 @@ public enum OrderStatus {
             case SHIPPED -> next == DELIVERED;
             case DELIVERED, CANCELLED -> false;
         };
+    }
+
+    // All statuses this one may change to; the order page shows one button for each
+    public List<OrderStatus> next() {
+        return Arrays.stream(values()).filter(this::canChangeTo).toList();
     }
 }

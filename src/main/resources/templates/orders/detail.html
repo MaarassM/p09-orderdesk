@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head(#{order.title(${order.id})})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: nav('orders')}"></nav>
@@ -12,11 +12,20 @@
             <span th:text="#{order.title(${order.id})}">Order #1</span>
             <span th:replace="~{fragments/layout :: chip(${order.status})}"></span>
         </h1>
-        <div class="actions" th:if="${order.editable}">
-            <form th:action="@{/orders/{id}/delete(id=${order.id})}" method="post">
-                <button type="submit" class="btn btn-danger" th:text="#{order.delete}">Delete order</button>
+        <div class="actions">
+            <th:block th:if="${order.editable}">
+                <form th:action="@{/orders/{id}/delete(id=${order.id})}" method="post">
+                    <button type="submit" class="btn btn-danger" th:text="#{order.delete}">Delete order</button>
+                </form>
+                <a th:href="@{/orders/{id}/edit(id=${order.id})}" class="btn" th:text="#{order.edit}">Edit order</a>
+            </th:block>
+            <!-- One button for each allowed next status; only clerks and admins see them -->
+            <form sec:authorize="hasAnyRole('CLERK', 'ADMIN')" th:each="next : ${order.status.next()}"
+                  th:action="@{/orders/{id}/status(id=${order.id})}" method="post">
+                <input type="hidden" name="status" th:value="${next}">
+                <button type="submit" class="btn" th:classappend="${next.name() == 'CANCELLED'} ? 'btn-danger' : 'btn-primary'"
+                        th:text="#{'action.' + ${next}}">Confirm</button>
             </form>
-            <a th:href="@{/orders/{id}/edit(id=${order.id})}" class="btn" th:text="#{order.edit}">Edit order</a>
         </div>
     </div>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head(${orderId == null} ? #{order.new} : #{order.edit})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: nav('orders')}"></nav>
@@ -17,7 +17,9 @@
         <section class="card">
             <h2 th:text="#{order.customerAndShipping}">Customer &amp; shipping</h2>
             <div class="row">
-                <label class="field grow">
+                <!-- A customer orders for themselves, so they do not choose a customer -->
+                <input sec:authorize="hasRole('CUSTOMER')" type="hidden" th:field="*{customerId}">
+                <label sec:authorize="!hasRole('CUSTOMER')" class="field grow">
                     <span th:text="#{order.customer}">Customer</span>
                     <select th:field="*{customerId}" class="input" th:errorclass="input-error">
                         <option value="" th:text="#{order.selectCustomer}">Select a customer</option>
