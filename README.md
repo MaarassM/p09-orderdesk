@@ -14,6 +14,16 @@ mvn spring-boot:run
 
 The app runs on http://localhost:8081 and the database on port 5440.
 
+## Demo accounts
+
+All demo accounts use the password `demo123`.
+
+| Username | Role | Can do |
+|---|---|---|
+| `admin` | ADMIN | Everything a clerk can, plus products and stock |
+| `clerk` | CLERK | All orders, status changes, customer messages |
+| `marko`, `ivana`, `petar`, `lucija` | CUSTOMER | Own orders |
+
 ## Technology choices
 
 - Hosting: Render (application) + Neon (PostgreSQL), both free and without a payment card.

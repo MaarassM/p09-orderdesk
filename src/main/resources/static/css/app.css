@@ -46,6 +46,22 @@ a { color: var(--color-text-link); text-decoration: none; }
 .nav a { color: var(--color-text-secondary); font-weight: 500; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); }
 .nav a.active { color: var(--color-text-link); background: var(--color-bg-hover); }
 .nav .logo { color: var(--color-text-primary); font-size: 16px; font-weight: 600; margin-right: var(--space-6); }
+.nav .spacer { flex: 1; }
+.nav form { margin: 0; }
+
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.login-card { width: 400px; display: flex; flex-direction: column; gap: var(--space-4); }
+.login-card .btn { align-self: stretch; }
+.logo { font-size: 16px; font-weight: 600; }
+
+.field { display: flex; flex-direction: column; gap: 4px; font-weight: 500; }
+.input {
+    font: inherit; font-weight: 400; padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-surface);
+}
+.alert { padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); border: 1px solid; }
+.alert-error { background: #FEF2F2; border-color: #DC2626; color: var(--color-text-error); }
+.alert-success { background: #F0FDF4; border-color: #16A34A; color: #166534; }
 
 .content { max-width: 1200px; margin: 0 auto; padding: 32px var(--space-4) 40px; display: flex; flex-direction: column; gap: var(--space-6); }
 .page-header { display: flex; justify-content: space-between; align-items: center; }
