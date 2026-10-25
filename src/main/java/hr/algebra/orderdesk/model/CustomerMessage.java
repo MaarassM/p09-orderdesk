@@ -45,6 +45,38 @@ public class CustomerMessage {
     protected CustomerMessage() {
     }
 
+    public CustomerMessage(User customer, Order order, String text) {
+        this.customer = customer;
+        this.order = order;
+        this.text = text;
+        this.status = MessageStatus.NEW;
+        this.receivedAt = Instant.now();
+    }
+
+    // The AI's answer is only stored as a suggestion; it does not count until a clerk approves
+    public void saveSuggestion(MessageCategory aiCategory, String aiReply) {
+        this.aiCategory = aiCategory;
+        this.aiReply = aiReply;
+    }
+
+    public void approve(MessageCategory category, String reply) {
+        checkIsNew();
+        this.category = category;
+        this.reply = reply;
+        this.status = MessageStatus.APPROVED;
+    }
+
+    public void reject() {
+        checkIsNew();
+        this.status = MessageStatus.REJECTED;
+    }
+
+    private void checkIsNew() {
+        if (status != MessageStatus.NEW) {
+            throw new IllegalStateException("Message " + id + " was already handled");
+        }
+    }
+
     public Long getId() {
         return id;
     }

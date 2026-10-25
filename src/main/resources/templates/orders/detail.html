@@ -6,6 +6,7 @@
 
 <main class="content">
     <p th:replace="~{fragments/layout :: flash(${order.id})}"></p>
+    <p th:if="${error}" class="alert alert-error" th:text="#{${error}}">Please write a message.</p>
 
     <div class="page-header">
         <h1>
@@ -79,6 +80,14 @@
             </section>
         </aside>
     </div>
+
+    <!-- A customer can ask a question about their order; it goes to the clerks' inbox -->
+    <form sec:authorize="hasRole('CUSTOMER')" th:action="@{/orders/{id}/messages(id=${order.id})}" method="post"
+          class="card form">
+        <h2 th:text="#{message.writeTitle}">Question about this order?</h2>
+        <textarea name="text" rows="3" class="input"></textarea>
+        <button type="submit" class="btn btn-primary" th:text="#{message.send}">Send message</button>
+    </form>
 
     <a th:href="@{/orders}" class="btn" th:text="#{order.back}">Back to orders</a>
 </main>

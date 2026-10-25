@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{messages.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('messages')}"></nav>
+
+<main class="content">
+    <p th:replace="~{fragments/layout :: flash(${selected?.id})}"></p>
+    <p th:if="${error}" class="alert alert-error" th:text="#{${error}}">The AI is not available.</p>
+
+    <h1 th:text="#{messages.title}">Customer messages</h1>
+
+    <p th:if="${messages.empty}" class="card empty" th:text="#{messages.empty}">No messages yet.</p>
+
+    <div class="columns" th:unless="${messages.empty}">
+        <!-- Left: all messages -->
+        <section class="side message-list">
+            <a th:each="message : ${messages}" th:href="@{/messages(selected=${message.id})}"
+               class="card message-item" th:classappend="${message.id == selected.id} ? 'selected'">
+                <strong th:text="${message.customer.fullName}">Ivana Babić</strong>
+                <span class="muted" th:text="${#temporals.format(message.receivedAt, 'd MMM, HH:mm')}">12 Oct, 09:42</span>
+                <p class="preview" th:text="${message.text}">My order still hasn't arrived…</p>
+                <span class="chip" th:classappend="'chip-' + ${#strings.toLowerCase(message.status)}"
+                      th:text="#{'messageStatus.' + ${message.status}}">New</span>
+            </a>
+        </section>
+
+        <!-- Right: the selected message -->
+        <section class="card grow">
+            <h2 th:text="${selected.customer.fullName}">Ivana Babić</h2>
+            <p class="muted" th:text="${selected.customer.email}">ivana@example.com</p>
+
+            <p th:if="${selected.order != null}">
+                <a th:href="@{/orders/{id}(id=${selected.order.id})}" th:text="#{order.title(${selected.order.id})}">Order #2</a>
+                <span th:replace="~{fragments/layout :: chip(${selected.order.status})}"></span>
+            </p>
+            <p th:if="${selected.order == null}" class="muted" th:text="#{message.noOrder}">Not about a specific order.</p>
+
+            <blockquote class="message-text" th:text="${selected.text}">My order still hasn't arrived.</blockquote>
+
+            <!-- Still open: ask the AI, then approve or reject -->
+            <div th:if="${selected.status.name() == 'NEW'}" class="ai-panel">
+                <h3 th:text="#{message.aiTitle}">AI suggestion — review before sending</h3>
+
+                <form th:action="@{/messages/{id}/suggest(id=${selected.id})}" method="post">
+                    <button type="submit" class="btn" th:text="#{message.askAi}">Ask AI</button>
+                </form>
+
+                <form th:action="@{/messages/{id}/approve(id=${selected.id})}" method="post" class="form">
+                    <label class="field">
+                        <span th:text="#{message.category}">Category</span>
+                        <select name="category" class="input">
+                            <option th:each="category : ${categories}" th:value="${category}"
+                                    th:selected="${category == selected.aiCategory}"
+                                    th:text="#{'category.' + ${category}}">Delay</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span th:text="#{message.reply}">Reply (you can edit it)</span>
+                        <textarea name="reply" rows="6" class="input" th:text="${selected.aiReply}"></textarea>
+                    </label>
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary" th:text="#{message.approve}">Approve</button>
+                    </div>
+                </form>
+
+                <form th:action="@{/messages/{id}/reject(id=${selected.id})}" method="post">
+                    <button type="submit" class="btn btn-danger" th:text="#{message.reject}">Reject</button>
+                </form>
+            </div>
+
+            <!-- Already handled: show what the clerk decided -->
+            <div th:unless="${selected.status.name() == 'NEW'}">
+                <p>
+                    <span class="chip" th:classappend="'chip-' + ${#strings.toLowerCase(selected.status)}"
+                          th:text="#{'messageStatus.' + ${selected.status}}">Approved</span>
+                    <span th:if="${selected.category != null}" th:text="#{'category.' + ${selected.category}}">Delay</span>
+                </p>
+                <blockquote th:if="${selected.reply != null}" class="message-text" th:text="${selected.reply}">Reply</blockquote>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>
