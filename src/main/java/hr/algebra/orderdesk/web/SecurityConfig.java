@@ -3,6 +3,7 @@ package hr.algebra.orderdesk.web;
 import hr.algebra.orderdesk.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -21,6 +22,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/css/**").permitAll()
+                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/products/**").hasRole("ADMIN")
                         .requestMatchers("/messages/**").hasAnyRole("CLERK", "ADMIN")
                         .anyRequest().authenticated())
@@ -28,6 +30,10 @@ public class SecurityConfig {
                         .loginPage("/login")
                         .defaultSuccessUrl("/orders", true)
                         .permitAll())
+                // API clients log in with HTTP Basic (username and password in a header)
+                .httpBasic(Customizer.withDefaults())
+                // CSRF protects browser forms; the API does not use forms
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
                 .logout(logout -> logout
                         .logoutSuccessUrl("/login?logout"));
         return http.build();

@@ -24,6 +24,25 @@ All demo accounts use the password `demo123`.
 | `clerk` | CLERK | All orders, status changes, customer messages |
 | `marko`, `ivana`, `petar`, `lucija` | CUSTOMER | Own orders |
 
+## REST API
+
+Documentation and a "try it out" page: http://localhost:8081/swagger-ui.html (log in on the app first, or call the
+API with HTTP Basic). Errors are returned as ProblemDetail JSON.
+
+```bash
+curl -u clerk:demo123 "http://localhost:8081/api/orders?page=0&size=10&sort=total,desc"
+```
+
+| Request | Answers |
+|---|---|
+| `GET /api/orders` (paging and sorting) | 200 |
+| `GET /api/orders/{id}` | 200, 403, 404 |
+| `POST /api/orders` with header `Idempotency-Key` | 201 + Location, 400, 422 (not enough stock) |
+| `PUT /api/orders/{id}` | 200, 409 (not pending), 422 |
+| `DELETE /api/orders/{id}` | 204, 409 |
+| `POST /api/orders/{id}/status` | 200, 403, 409 (step not allowed) |
+| `POST /api/messages/{id}/suggestion` (AI) | 200, 403, 503 (AI not available) |
+
 ## Technology choices
 
 - Hosting: Render (application) + Neon (PostgreSQL), both free and without a payment card.

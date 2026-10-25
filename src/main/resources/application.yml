@@ -12,6 +12,10 @@ spring:
     hibernate:
       ddl-auto: validate
 
+# The Swagger page (/swagger-ui.html) documents only the REST API, not the HTML pages
+springdoc:
+  paths-to-match: /api/**
+
 # The key comes only from the GEMINI_API_KEY environment variable, never from the repository
 gemini:
   api-key: ${GEMINI_API_KEY:}

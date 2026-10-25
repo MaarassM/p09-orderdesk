@@ -49,10 +49,11 @@ public class MessageService {
 
     // Asks the AI for a category and a reply, based on the message and the real order facts
     @Transactional
-    public void suggest(Long id) {
+    public Suggestion suggest(Long id) {
         CustomerMessage message = findById(id);
         Suggestion suggestion = messageAssistant.suggest(message.getText(), describeOrder(message.getOrder()));
         message.saveSuggestion(suggestion.category(), suggestion.reply());
+        return suggestion;
     }
 
     // The clerk decides: their category and their (possibly edited) reply are what counts
