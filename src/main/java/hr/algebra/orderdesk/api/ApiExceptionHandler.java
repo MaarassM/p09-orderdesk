@@ -3,6 +3,7 @@ package hr.algebra.orderdesk.api;
 import hr.algebra.orderdesk.service.AiUnavailableException;
 import hr.algebra.orderdesk.service.NotEnoughStockException;
 import hr.algebra.orderdesk.service.NotFoundException;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -45,6 +46,12 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(PropertyReferenceException.class)
     public ProblemDetail badSort(PropertyReferenceException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    // Sort text the database cannot use, e.g. ?sort=["createdAt,desc"] with brackets and quotes
+    @ExceptionHandler(InvalidDataAccessApiUsageException.class)
+    public ProblemDetail badQuery(InvalidDataAccessApiUsageException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Invalid sort or paging parameter");
     }
 
     @ExceptionHandler(AiUnavailableException.class)

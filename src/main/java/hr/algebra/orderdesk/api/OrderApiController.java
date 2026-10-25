@@ -4,6 +4,7 @@ import hr.algebra.orderdesk.model.Order;
 import hr.algebra.orderdesk.service.LineRequest;
 import hr.algebra.orderdesk.service.OrderService;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -37,8 +38,10 @@ public class OrderApiController {
     }
 
     // e.g. GET /api/orders?page=0&size=10&sort=total,desc
+    // @ParameterObject makes Swagger show page, size and sort as three separate fields
     @GetMapping
     public PagedModel<OrderSummary> list(
+            @ParameterObject
             @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable,
             Principal principal) {
         return new PagedModel<>(orderService.findAll(pageable, principal.getName()).map(OrderSummary::from));
