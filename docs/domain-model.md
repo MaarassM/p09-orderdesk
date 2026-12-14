@@ -24,6 +24,20 @@ A small shop takes orders and must never sell more than it has in stock.
 - One order has many status history entries.
 - A customer message may be about an order, but does not have to be (optional relation).
 
+## Keys
+
+PK = primary key, FK = foreign key (points to another table), UK = unique. Same as `V1__create_tables.sql`.
+
+| Table (in the database) | PK | FK | UK |
+|---|---|---|---|
+| `app_user` | `id` | — | `username`, `email` |
+| `product` | `id` | — | `sku` |
+| `stock_item` | `id` | `product_id` → `product.id` | `product_id` (one stock row per product) |
+| `orders` | `id` | `customer_id` → `app_user.id` | `request_id` (stops double orders) |
+| `order_line` | `id` | `order_id` → `orders.id` (deleted with the order), `product_id` → `product.id` | — |
+| `status_history` | `id` | `order_id` → `orders.id` (deleted with the order), `changed_by` → `app_user.id` (empty = scheduled job) | — |
+| `customer_message` | `id` | `customer_id` → `app_user.id`, `order_id` → `orders.id` (optional, set to empty if the order is deleted) | — |
+
 ## Order status
 
 ![Order status](domain_model_scheme/p09_order_status_and_stock.png)
