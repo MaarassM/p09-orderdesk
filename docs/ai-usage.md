@@ -55,7 +55,8 @@ defence. I must be able to explain every decision in these two files without not
 - REST API for orders and the AI suggestion, with ProblemDetail errors and the Swagger page.
 - Note: until a `GEMINI_API_KEY` environment variable is set, the app uses the stub (`StubMessageAssistant`): it picks
   a category by keywords and returns a fixed reply with the order's status, so it does not really answer the question.
-  With the key set, the app uses Google Gemini (`GeminiMessageAssistant`). The real AI is tested in the M3 step.
+  With the key set, the app uses Google Gemini (`GeminiMessageAssistant`). The stub replies are temporary, only until
+  Gemini is set up and tested in the M3 step; after that the stub is used only in tests and when there is no key.
 - M1 feedback fixes: the keys table in `docs/domain-model.md`, the entity diagram with keys, and `docs/prototype.pdf` merged from the Figma export.
 
 **What I checked / changed**
