@@ -44,7 +44,7 @@ defence. I must be able to explain every decision in these two files without not
 **What I checked / changed**
 - _TODO: which decisions you kept, changed or rejected, and the answers to the open questions at the end of `docs/domain-model.md`._
 
-## 2026-10-12 to 2026-10-25 — Application code (Claude Code)
+## 2026-10-12 to 2026-12-14 — Application code (Claude Code)
 
 **What AI generated** (one commit per step, see `git log`):
 - Empty Spring Boot project, Docker database, Flyway migrations with test data, entities and repositories.
@@ -52,6 +52,8 @@ defence. I must be able to explain every decision in these two files without not
 - Order form with stock reservation and idempotent saving, status buttons, per-role access.
 - Products screens for admins.
 - AI inbox: `MessageAssistant` interface, a keyword-based stub, the Gemini client, approve / reject by a clerk, and a form for customers to send messages.
+- REST API for orders and the AI suggestion, with ProblemDetail errors and the Swagger page.
+- M1 feedback fixes: the keys table in `docs/domain-model.md`, the entity diagram with keys, and `docs/prototype.pdf` merged from the Figma export.
 
 **What I checked / changed**
 - I noticed "Only 0 in stock" message while testing, that should be fixed
