@@ -54,4 +54,7 @@ defence. I must be able to explain every decision in these two files without not
 - AI inbox: `MessageAssistant` interface, a keyword-based stub, the Gemini client, approve / reject by a clerk, and a form for customers to send messages.
 
 **What I checked / changed**
-- _TODO_
+- I noticed "Only 0 in stock" message while testing, that should be fixed
+- I found 500 error on the Swagger sort, fixed it
+- I decided to improve the AI prompt after testing the real Gemini
+
