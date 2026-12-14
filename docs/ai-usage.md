@@ -53,6 +53,9 @@ defence. I must be able to explain every decision in these two files without not
 - Products screens for admins.
 - AI inbox: `MessageAssistant` interface, a keyword-based stub, the Gemini client, approve / reject by a clerk, and a form for customers to send messages.
 - REST API for orders and the AI suggestion, with ProblemDetail errors and the Swagger page.
+- Note: until a `GEMINI_API_KEY` environment variable is set, the app uses the stub (`StubMessageAssistant`): it picks
+  a category by keywords and returns a fixed reply with the order's status, so it does not really answer the question.
+  With the key set, the app uses Google Gemini (`GeminiMessageAssistant`). The real AI is tested in the M3 step.
 - M1 feedback fixes: the keys table in `docs/domain-model.md`, the entity diagram with keys, and `docs/prototype.pdf` merged from the Figma export.
 
 **What I checked / changed**
