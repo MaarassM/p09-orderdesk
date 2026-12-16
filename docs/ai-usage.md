@@ -28,7 +28,15 @@
 - The Flash message text property showed the success text on the Error variant; the default was changed to a neutral text.
 
 **What I checked / changed**
-- _TODO: fill in what you reviewed, changed or rejected (e.g. colours, labels, statuses)._
+- I connected Figma to Claude and solved the account problems myself: the free plan's tool-call limit, moving the
+  work to my Algebra account and giving that account edit access to the file.
+- I reviewed the wireframes and noticed that the Products screens existed in the hi-fi screens but not in the
+  wireframes. I asked why, and two product wireframes were added so all main screens are covered.
+- I asked for the design rationale and the README mapping table. The contrast check found three colour pairs below
+  WCAG AA; they were fixed in Figma before the rationale was written.
+- I accepted the AI's design decisions listed above (third form state, Products only for ADMIN, a scheduled job for
+  sending approved replies).
+- I exported the screens from Figma myself for `docs/prototype.pdf`.
 
 ## 2026-10-12 — Domain model and ADR 0001 (Claude Code)
 
@@ -42,7 +50,19 @@ version: 7 tables (customers merged into User, the AI reply merged into Customer
 defence. I must be able to explain every decision in these two files without notes.
 
 **What I checked / changed**
-- _TODO: which decisions you kept, changed or rejected, and the answers to the open questions at the end of `docs/domain-model.md`._
+- I read the first draft and rejected it: it was too long and technical to explain at the defence. I asked for a
+  much simpler version and accepted the result (7 tables, customers merged into User, the AI reply merged into
+  Customer message).
+- I asked the AI to explain the entity diagram notation (boxes, keys, 1 / n) until I could read it myself, and
+  I made the two diagram images in `docs/domain_model_scheme/`.
+- I had the three hard requirements of the topic explained in plain words (two buyers and the last item, allowed
+  status changes, no double orders) and checked that the domain model covers all three.
+- Hosting: I first wanted Cloudflare; after learning that it cannot run a Spring Boot server, I chose Render + Neon.
+  For the AI I chose a free provider (Google Gemini).
+- After the M1 feedback I asked for primary and foreign keys in the diagram; a keys table and a new diagram were
+  added.
+- Still open: I will ask the professor whether cancelling orders left Pending for 48 hours counts as the topic's
+  scheduled job.
 
 ## 2026-10-12 to 2026-12-14 — Application code (Claude Code)
 
@@ -60,7 +80,13 @@ defence. I must be able to explain every decision in these two files without not
 - M1 feedback fixes: the keys table in `docs/domain-model.md`, the entity diagram with keys, and `docs/prototype.pdf` merged from the Figma export.
 
 **What I checked / changed**
-- I noticed "Only 0 in stock" message while testing, that should be fixed
-- I found 500 error on the Swagger sort, fixed it
-- I decided to improve the AI prompt after testing the real Gemini
+- Before the code started I set the rules with the agent: only what the assignment requires, I follow the work and understand what the agent suggests or writes, and a short plan with an explanation of the flow before each feature.
+- I approved every step before it was committed (one commit per step).
+- I ran the app from IntelliJ against the Docker database and tested it by hand as customer, clerk and admin:
+  login and logout, creating, editing and deleting orders, stock messages, status buttons, products and messages.
+- I noticed the "Only 0 in stock" message while ordering a product that is out of stock; it should say "Out of
+  stock" and is on the list of fixes before the final submission.
+- I found a 500 error on the Swagger page when listing orders and reported it; it was fixed so that the sort fields
+  are shown separately and a broken sort gives 400.
+
 

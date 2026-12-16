@@ -48,6 +48,16 @@ curl -u clerk:demo123 "http://localhost:8081/api/orders?page=0&size=10&sort=tota
 - Hosting: Render (application) + Neon (PostgreSQL), both free and without a payment card.
 - AI provider: Google Gemini API, free tier (key from Google AI Studio).
 
+## Milestones
+
+The project is work in progress, so `main` on GitHub can be a few commits ahead of the last milestone.
+Each milestone that was handed in has a git tag with exactly the code that was sent:
+
+| Tag | Milestone |
+|---|---|
+| `m1` | M1 |
+| `m2` | M2 — the same code as the ZIP sent on Moodle |
+
 ## Prototype
 
 - Figma: https://www.figma.com/design/4P4MWB7CeVPlbdyXkgsBTh (pages: `01 Wireframes`, `02 Components`, `03 Screens`)
